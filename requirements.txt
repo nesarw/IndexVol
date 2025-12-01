@@ -1,0 +1,35 @@
+# Indian Options Volatility Surface Platform
+# Core Dependencies
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.11.0
+
+# Web Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+websockets>=11.0
+
+# Database
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+alembic>=1.12.0
+
+# Data Validation
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# HTTP Client
+requests>=2.31.0
+httpx>=0.25.0
+
+# Date/Time
+python-dateutil>=2.8.2
+pytz>=2023.3
+
+# Logging
+structlog>=23.2.0
+
+# Development
+python-dotenv>=1.0.0
