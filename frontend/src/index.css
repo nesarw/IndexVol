@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 4%;
+    --foreground: 210 20% 90%;
+
+    --card: 220 18% 6%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 220 18% 8%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 192 67% 36%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 220 15% 12%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 220 20% 4%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    --success: 155 100% 47%;
+    --success-foreground: 220 20% 4%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 20% 4%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 15%;
+    --ring: 192 67% 36%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 220 20% 5%;
+    --sidebar-foreground: 210 20% 75%;
+    --sidebar-primary: 192 67% 36%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 220 15% 10%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 15% 12%;
+    --sidebar-ring: 192 67% 36%;
+
+    --bullish: 155 100% 47%;
+    --bearish: 0 100% 59%;
+    --neutral: 215 20% 45%;
+    --simulation: 38 92% 50%;
+
+    --glow-primary: 0 0 20px hsl(192 67% 36% / 0.3);
+    --glow-accent: 0 0 20px hsl(38 92% 50% / 0.3);
+    --glow-destructive: 0 0 20px hsl(0 100% 59% / 0.3);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    height: 100%;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer utilities {
+  .font-mono-data {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-bullish {
+    color: hsl(var(--bullish));
+  }
+
+  .text-bearish {
+    color: hsl(var(--bearish));
+  }
+
+  .text-simulation {
+    color: hsl(var(--simulation));
+  }
+
+  .bg-bullish {
+    background-color: hsl(var(--bullish));
+  }
+
+  .bg-bearish {
+    background-color: hsl(var(--bearish));
+  }
+
+  .border-bullish {
+    border-color: hsl(var(--bullish));
+  }
+
+  .border-bearish {
+    border-color: hsl(var(--bearish));
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  .glow-destructive {
+    box-shadow: var(--glow-destructive);
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .terminal-text {
+    font-family: 'JetBrains Mono', monospace;
+    color: hsl(var(--bullish));
+    font-size: 0.875rem;
+  }
+}
+
+@keyframes beat {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+.animate-beat {
+  animation: beat 1s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  background-color: hsl(var(--background));
+}
+
+.card {
+  padding: 1rem;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+/* Plotly chart modebar styling - default positioning inside chart */
+.js-plotly-plot .modebar-container {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  left: auto !important;
+}
+
+/* For charts with a header title - position modebar to align with title */
+.chart-with-header .js-plotly-plot .modebar-container {
+  top: -40px !important;
+  right: 0 !important;
+}
+
+.js-plotly-plot .modebar {
+  position: relative !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-end !important;
+  gap: 2px;
+  background: transparent !important;
+}
+
+.js-plotly-plot .modebar-group {
+  display: flex !important;
+  flex-direction: row !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.js-plotly-plot .modebar-btn {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.js-plotly-plot .modebar-btn:hover {
+  opacity: 1;
+}
+
+.js-plotly-plot .modebar-btn.active {
+  opacity: 1;
+}
