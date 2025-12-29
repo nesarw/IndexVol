@@ -1,0 +1,132 @@
+.replay-page {
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.replay-controls {
+    background: var(--surface-card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.controls-form {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control-group label {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.control-group input,
+.control-group select {
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-ground);
+    color: var(--text-primary);
+    min-width: 150px;
+}
+
+.play-btn,
+.stop-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 140px;
+    justify-content: center;
+}
+
+.play-btn {
+    background: #10b981;
+    color: white;
+}
+
+.play-btn:hover {
+    background: #059669;
+}
+
+.stop-btn {
+    background: #ef4444;
+    color: white;
+}
+
+.stop-btn:hover {
+    background: #dc2626;
+}
+
+.replay-monitor {
+    background: #1e1e1e;
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.replay-monitor h3 {
+    background: #2d2d2d;
+    color: #e5e5e5;
+    margin: 0;
+    padding: 1rem;
+    font-size: 1rem;
+    border-bottom: 1px solid #333;
+}
+
+.terminal-log {
+    height: 400px;
+    overflow-y: auto;
+    padding: 1rem;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    background: #0f0f0f;
+    color: #a0a0a0;
+}
+
+.log-entry {
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 1rem;
+    border-bottom: 1px solid #1f1f1f;
+    padding-bottom: 0.25rem;
+}
+
+.log-time {
+    color: #569cd6;
+}
+
+.log-type {
+    color: #c586c0;
+    font-weight: bold;
+    min-width: 50px;
+}
+
+.log-message {
+    color: #d4d4d4;
+    white-space: pre-wrap;
+}
+
+.log-placeholder {
+    color: #555;
+    text-align: center;
+    padding-top: 2rem;
+    font-style: italic;
+}
