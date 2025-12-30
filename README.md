@@ -13,13 +13,13 @@ IndexVol is an offline-first options analytics platform that ingests official NS
 
 ### Key Features
 
-- **📊 Dashboard**: Real-time overview with spot price, ATM volatility, regime indicators, and skew metrics
-- **📋 Option Chain**: Full option chain with IV, Greeks, and moneyness filtering
-- **📈 Volatility Smile**: IV vs strike visualization across multiple expiries
-- **🌐 3D Volatility Surface**: Interactive 3D/heatmap surface with spline interpolation
-- **⚠️ Risk Analytics**: Term structure analysis, skew profiles, and volatility regime detection
-- **📥 Offline Ingestion**: Downloads official NSE EOD Bhavcopy files
-- **🔄 Market Replay**: Simulates live ticks from historical data for backtesting
+- **Dashboard**: Real-time overview with spot price, ATM volatility, regime indicators, and skew metrics
+- **Option Chain**: Full option chain with IV, Greeks, and moneyness filtering
+- **Volatility Smile**: IV vs strike visualization across multiple expiries
+- **3D Volatility Surface**: Interactive 3D/heatmap surface with spline interpolation
+- **Risk Analytics**: Term structure analysis, skew profiles, and volatility regime detection
+- **Offline Ingestion**: Downloads official NSE EOD Bhavcopy files
+- **Market Replay**: Simulates live ticks from historical data for backtesting
 
 ## Screenshots
 
