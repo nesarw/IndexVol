@@ -5,9 +5,17 @@
 import axios from 'axios';
 
 // Use environment variable for production, fallback to proxy for development
-const API_BASE_URL = import.meta.env.VITE_API_URL
-    ? `${import.meta.env.VITE_API_URL}/api`
-    : '/api';
+// In production: VITE_API_URL points directly to backend (e.g., https://indexvol-backend.onrender.com)
+// In development: /api proxy is used and Vite rewrites it to backend
+const getApiBaseUrl = () => {
+    const envUrl = import.meta.env.VITE_API_URL;
+    if (envUrl) {
+        // Remove trailing slash if present to avoid double slashes
+        return envUrl.endsWith('/') ? envUrl.slice(0, -1) : envUrl;
+    }
+    return '/api';
+};
+const API_BASE_URL = getApiBaseUrl();
 
 // Create axios instance
 const api = axios.create({
