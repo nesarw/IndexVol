@@ -136,6 +136,13 @@ export const buildSurface = async (symbol = 'NIFTY') => {
     return response.data;
 };
 
+// ============= Data Info =============
+
+export const getDataInfo = async () => {
+    const response = await api.get('/data-info');
+    return response.data;
+};
+
 // ============= Health =============
 
 export const healthCheck = async () => {

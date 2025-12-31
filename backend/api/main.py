@@ -91,6 +91,27 @@ def health_check(db: Session = Depends(get_db)):
     )
 
 
+# ============= Data Info =============
+
+@app.get("/data-info", tags=["System"])
+def get_data_info(db: Session = Depends(get_db)):
+    """Get information about the currently loaded data, including the most recently ingested date."""
+    
+    # Get the most recently INGESTED surface (by created_at, not snapshot_date)
+    # This ensures we show the date of the data that was last ingested, not chronologically recent
+    latest_surface = db.query(VolSurfaceSnapshot).order_by(VolSurfaceSnapshot.created_at.desc()).first()
+    
+    if latest_surface and latest_surface.snapshot_date:
+        data_date = latest_surface.snapshot_date.isoformat()
+    else:
+        data_date = None
+    
+    return {
+        "data_date": data_date,
+        "has_data": data_date is not None
+    }
+
+
 # ============= Instruments =============
 
 @app.get("/instruments", response_model=List[InstrumentResponse], tags=["Instruments"])

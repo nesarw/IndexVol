@@ -13,6 +13,7 @@ import {
     Activity
 } from 'lucide-react';
 import { useInstrument } from '../context/InstrumentContext';
+import { useDataContext } from '../context/DataContext';
 
 const SidebarItem = ({ to, icon: Icon, label, onClick }) => {
     return (
@@ -35,16 +36,13 @@ const SidebarItem = ({ to, icon: Icon, label, onClick }) => {
 
 const Layout = () => {
     const { instrument, setInstrument } = useInstrument();
+    const { dataDate } = useDataContext();
     const location = useLocation();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
     // Live replay status
     const [isLive, setIsLive] = useState(false);
-
-    // Current date - use today's date as default
-    const today = new Date().toISOString().split('T')[0];
-    const [currentDate, setCurrentDate] = useState(today);
 
     // Check if we are in replay mode
     useEffect(() => {
@@ -127,10 +125,10 @@ const Layout = () => {
                     </div>
 
                     <div className="flex items-center gap-6">
-                        {/* Date Display */}
+                        {/* Data Date Display */}
                         <div className="hidden md:flex flex-col items-end">
-                            <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-medium">Market Date</span>
-                            <span className="font-mono text-sm text-foreground">{currentDate}</span>
+                            <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-medium">Data Date</span>
+                            <span className="font-mono text-sm text-foreground">{dataDate || 'No data loaded'}</span>
                         </div>
 
                         {/* Status Indicator */}
