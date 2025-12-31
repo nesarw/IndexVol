@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ingestOffline } from '../services/api';
 import { Download, CheckCircle2, Terminal } from 'lucide-react';
+import Calendar from '../components/Calendar';
 
 const OfflineIngestion = () => {
     const [dateStr, setDateStr] = useState('');
@@ -54,33 +55,33 @@ const OfflineIngestion = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Left Panel: Controls */}
-                <div className="card space-y-6">
-                    <div>
-                        <label className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold mb-2 block">
+                <div className="card h-[400px] flex flex-col justify-between p-3">
+                    <div className="space-y-2 flex-1 flex flex-col min-h-0">
+                        <label className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold block">
                             Target Date
                         </label>
-                        <div className="flex gap-2">
-                            <input
-                                type="date"
+
+                        <div className="w-full flex-1 min-h-0 overflow-hidden">
+                            <Calendar
                                 value={dateStr}
-                                onChange={(e) => setDateStr(e.target.value)}
-                                className="flex-1 px-3 py-2 bg-input border border-border rounded-sm text-foreground font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
-                                style={{ colorScheme: 'dark' }}
+                                onChange={setDateStr}
+                                placeholder="dd - mm - yyyy"
                             />
                         </div>
+
                         <button
                             onClick={useRecommended}
-                            className="text-xs text-primary hover:underline mt-2 flex items-center gap-1"
+                            className="text-xs text-primary hover:underline flex items-center gap-1 shrink-0"
                         >
                             <CheckCircle2 size={12} /> Use Recommended (05-01-2024)
                         </button>
                     </div>
 
-                    <div className="pt-4 border-t border-border">
+                    <div className="space-y-3 mt-3 pt-3 border-t border-border shrink-0">
                         <button
                             onClick={handleIngest}
                             disabled={!dateStr || status === 'loading'}
-                            className={`w-full py-3 rounded-sm font-medium uppercase tracking-wider transition-all text-sm
+                            className={`w-full py-2.5 rounded-sm font-medium uppercase tracking-wider transition-all text-xs
                                 ${status === 'loading'
                                     ? 'bg-primary/20 text-primary cursor-wait'
                                     : 'bg-primary text-primary-foreground hover:bg-primary/90 glow-primary'}
@@ -89,10 +90,10 @@ const OfflineIngestion = () => {
                         >
                             {status === 'loading' ? 'Running Pipeline...' : 'Run Ingestion Pipeline'}
                         </button>
-                    </div>
 
-                    <div className="bg-warning/10 border border-warning/20 rounded-sm p-3 text-xs text-warning">
-                        <strong>Note:</strong> Ingestion process cleans data, computes Greeks, and builds Vol Surfaces automatically.
+                        <div className="bg-warning/10 border border-warning/20 rounded-sm p-2 text-[10px] text-warning">
+                            <strong>Note:</strong> Ingestion process cleans data, computes Greeks, and builds Vol Surfaces automatically.
+                        </div>
                     </div>
                 </div>
 
