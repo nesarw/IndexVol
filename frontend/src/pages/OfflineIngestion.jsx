@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { ingestOffline } from '../services/api';
 import { Download, CheckCircle2, Terminal } from 'lucide-react';
 import Calendar from '../components/Calendar';
+import { useDataContext } from '../context/DataContext';
 
 const OfflineIngestion = () => {
     const [dateStr, setDateStr] = useState('');
     const [status, setStatus] = useState(null); // idle, loading, success, error
     const [logs, setLogs] = useState([]);
+    const { refreshDataDate } = useDataContext();
 
     const addLog = (msg, type = 'info') => {
         const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
@@ -29,6 +31,9 @@ const OfflineIngestion = () => {
             addLog(`IV/Greeks Engine: COMPLETED`, 'success');
             addLog(`Surface Builder: COMPLETED`, 'success');
             setStatus('success');
+
+            // Refresh the data date in the header
+            refreshDataDate();
         } catch (error) {
             console.error(error);
             const errMsg = error.response?.data?.detail || "Connection failed";
