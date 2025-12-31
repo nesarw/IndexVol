@@ -43,6 +43,11 @@ const OfflineIngestion = () => {
         addLog(`Selected recommended date: ${rec}`, 'info');
     };
 
+    const handleDateChange = (newDate) => {
+        setDateStr(newDate);
+        addLog(`Selected target date: ${newDate}`, 'info');
+    };
+
     return (
         <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
             <div className="flex flex-col gap-1">
@@ -64,7 +69,7 @@ const OfflineIngestion = () => {
                         <div className="w-full flex-1 min-h-0 overflow-hidden">
                             <Calendar
                                 value={dateStr}
-                                onChange={setDateStr}
+                                onChange={handleDateChange}
                                 placeholder="dd - mm - yyyy"
                             />
                         </div>
