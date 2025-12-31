@@ -1,0 +1,50 @@
+# Render Blueprint - Deploy IndexVol Platform
+# This file configures all services for one-click deployment on Render.com
+
+services:
+  # FastAPI Backend Service
+  - type: web
+    name: indexvol-backend
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: indexvol-db
+          property: connectionString
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ORIGINS
+        value: '["https://indexvol-frontend.onrender.com", "http://localhost:5173"]'
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+    healthCheckPath: /health
+
+  # React Frontend (Static Site)
+  - type: web
+    name: indexvol-frontend
+    runtime: static
+    region: oregon
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://indexvol-backend.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+# PostgreSQL Database
+databases:
+  - name: indexvol-db
+    region: oregon
+    plan: free
+    databaseName: indexvol
+    user: indexvol_user
