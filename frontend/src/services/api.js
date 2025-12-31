@@ -49,7 +49,11 @@ export const ingestAllData = async () => {
 };
 
 export const ingestOffline = async (dateStr) => {
-    const response = await api.post(`/ingest/offline?date_str=${dateStr}`);
+    // Ingestion can take a long time (download, clean, compute IV, build surfaces)
+    // Use a 5-minute timeout for this specific operation
+    const response = await api.post(`/ingest/offline?date_str=${dateStr}`, null, {
+        timeout: 300000 // 5 minutes
+    });
     return response.data;
 };
 

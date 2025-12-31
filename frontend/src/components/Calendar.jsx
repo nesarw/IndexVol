@@ -36,9 +36,16 @@ const Calendar = ({ value, onChange }) => {
     };
 
     const handleDateClick = (day) => {
-        const newDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
-        // Format as YYYY-MM-DD for consistency with input type="date"
-        const formattedDate = newDate.toISOString().split('T')[0];
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth(); // 0-indexed
+        const newDate = new Date(year, month, day);
+
+        // Format as YYYY-MM-DD using local time to avoid UTC shifts
+        const y = year;
+        const m = String(month + 1).padStart(2, '0');
+        const d = String(day).padStart(2, '0');
+        const formattedDate = `${y}-${m}-${d}`;
+
         onChange(formattedDate);
         setCurrentDate(newDate); // Update internal view to selected date
     };
@@ -62,7 +69,11 @@ const Calendar = ({ value, onChange }) => {
 
         // Current month days
         for (let i = 1; i <= daysInMonth; i++) {
-            const dateStr = new Date(year, month, i).toISOString().split('T')[0];
+            // Construct date string manually in local time to match value prop
+            const m = String(month + 1).padStart(2, '0');
+            const d = String(i).padStart(2, '0');
+            const dateStr = `${year}-${m}-${d}`;
+
             const isSelected = value === dateStr;
 
             days.push(
